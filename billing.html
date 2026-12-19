@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
+<script src="supabase-client.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>付款记录 - Freed</title>
@@ -102,7 +103,6 @@ html, body {
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js"></script>
 </head>
 <body>
 
@@ -125,7 +125,7 @@ html, body {
   const WORKER_URL = 'https://api.freedreleasing.com';
 
   const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    global: { fetch: window.freedFetch || window.fetch.bind(window) },
+  global: { fetch: window.freedFetch },
     auth: { persistSession: true, autoRefreshToken: true, storageKey: 'sb-ryoaxziysgdkjcjiuqti-auth-token' }
   });
 
