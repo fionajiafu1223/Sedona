@@ -101,6 +101,16 @@
 @font-face{font-family:'Lora';src:url('lora.woff2?v=1207g') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Quicksand';src:url('quicksand.woff2?v=1207g') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:'DM Sans';src:url('dm-sans.woff2?v=1207g') format('woff2');font-weight:300 700;font-style:normal;font-display:swap}
+
+/* 2026-12-19：截图说明文字放到截图上方。同一排的标题区等高（由下面的脚本统一），
+   标题贴着副标题，副标题顶部对齐；每组和上面的段落拉开间距 */
+figure.mini,figure.device,.gal-card{display:flex;flex-direction:column}
+figure.mini figcaption,figure.device figcaption,.gal-card figcaption,
+.device-multi figure.mini figcaption{order:-1;flex:1 1 auto;margin:0 0 12px}
+figure.mini figcaption b,.device-multi figcaption b,.gal-card figcaption b,figure.device figcaption b{min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+figure.mini figcaption b,.device-multi figcaption b,figure.device figcaption b{align-items:center}
+figure.mini img,figure.device img,.gal-card img{margin-top:auto}
+.device-multi,.gal-scroll{margin-top:44px}
 </style>
 <style>
 :root{
@@ -1412,5 +1422,25 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 </script>
 
+<script>
+// 2026-12-19：同一排截图的标题区等高，让副标题对齐（切换语言、改变窗口大小时重新计算）
+(function(){
+  function eq(){
+    document.querySelectorAll('.device-multi,.gal-scroll').forEach(function(row){
+      var bs=[].slice.call(row.querySelectorAll('figcaption b'));
+      bs.forEach(function(b){b.style.minHeight='';});
+      var h=0; bs.forEach(function(b){h=Math.max(h,b.offsetHeight);});
+      if(h) bs.forEach(function(b){b.style.minHeight=h+'px';});
+    });
+  }
+  var t; function later(){clearTimeout(t);t=setTimeout(eq,60);}
+  window.addEventListener('load',eq);
+  window.addEventListener('resize',later);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(eq);
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+  document.documentElement.addEventListener('freed-lang',later);
+  eq();
+})();
+</script>
 </body>
 </html>
